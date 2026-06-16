@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STP Funzone- Online Learning for Kids</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --blue: #2196f3;
+        --blue-dark: #1565c0;
+        --orange: #ff9800;
+        --orange-dark: #e65100;
+        --yellow: #ffc107;
+        --light-blue: #e3f2fd;
+        --light-orange: #fff3e0;
+        --dark: #1a1a2e;
+        --text: #444;
+        --white: #fff;
+        --bg: #f0f8ff;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        color: var(--text);
+        background: var(--white);
+        overflow-x: hidden;
+      }
+
+      /* ========= NAVBAR ========= */
+      nav {
+        background: var(--white);
+        padding: 14px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 2px 12px rgba(33, 150, 243, 0.08);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: var(--blue);
+      }
+      .logo span {
+        color: var(--orange);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      nav ul a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: color 0.2s;
+      }
+      nav ul a:hover {
+        color: var(--blue);
+      }
+
+      .nav-btns {
+        display: flex;
+        gap: 12px;
+      }
+      .btn {
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        border: none;
+        transition: all 0.25s;
+      }
+      .btn-outline {
+        background: transparent;
+        border: 2px solid var(--blue);
+        color: var(--blue);
+      }
+      .btn-outline:hover {
+        background: var(--blue);
+        color: white;
+      }
+      .btn-primary {
+        background: var(--orange);
+        color: white;
+      }
+      .btn-primary:hover {
+        background: var(--orange-dark);
+        transform: translateY(-2px);
+      }
+      .btn-blue {
+        background: var(--blue);
+        color: white;
+      }
+      .btn-blue:hover {
+        background: var(--blue-dark);
+        transform: translateY(-2px);
+      }
+
+      /* ========= HERO ========= */
+      .hero {
+        background: linear-gradient(135deg, #e3f2fd 0%, #fff8e1 100%);
+        padding: 70px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        min-height: 500px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        background: rgba(255, 152, 0, 0.1);
+        border-radius: 50%;
+        top: -80px;
+        right: 280px;
+      }
+
+      .hero-content {
+        max-width: 520px;
+        z-index: 1;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: var(--orange);
+        color: white;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+        letter-spacing: 0.5px;
+      }
+      .hero h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: 2.9rem;
+        font-weight: 800;
+        color: var(--dark);
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .hero h1 span {
+        color: var(--blue);
+      }
+      .hero p {
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 28px;
+        font-size: 1rem;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .hero-image {
+        position: relative;
+        flex-shrink: 0;
+      }
+      .hero-image .img-circle {
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 8px solid var(--white);
+        box-shadow: 0 20px 60px rgba(33, 150, 243, 0.2);
+        background: linear-gradient(135deg, #bbdefb, #fff9c4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8rem;
+      }
+      .float-badge {
+        position: absolute;
+        background: white;
+        border-radius: 12px;
+        padding: 10px 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .float-badge.top {
+        top: 20px;
+        left: -30px;
+      }
+      .float-badge.bottom {
+        bottom: 40px;
+        right: -20px;
+      }
+      .badge-icon {
+        font-size: 1.4rem;
+      }
+
+      /* ========= FEATURES BAR ========= */
+      .features-bar {
+        background: var(--white);
+        padding: 50px 60px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+      .feature-card {
+        background: var(--light-blue);
+        border-radius: 20px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+      .feature-card:nth-child(2) {
+        background: var(--light-orange);
+      }
+      .feature-card:nth-child(3) {
+        background: #f3e5f5;
+      }
+      .feature-card .icon-box {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        margin-bottom: 16px;
+      }
+      .feature-card:nth-child(2) .icon-box {
+        background: var(--orange);
+      }
+      .feature-card:nth-child(3) .icon-box {
+        background: #9c27b0;
+      }
+      .feature-card h3 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: var(--dark);
+        margin-bottom: 8px;
+      }
+      .feature-card p {
+        font-size: 0.85rem;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      /* ========= ABOUT SECTION ========= */
+      .about {
+        background: #f8fbff;
+        padding: 70px 60px;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+      }
+      .about-image {
+        flex-shrink: 0;
+        position: relative;
+      }
+      .about-img-box {
+        width: 300px;
+        height: 300px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #bbdefb, #e1f5fe);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 7rem;
+        box-shadow: 0 20px 50px rgba(33, 150, 243, 0.15);
+      }
+      .about-img-small {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        width: 130px;
+        height: 130px;
+        border-radius: 20px;
+        background: var(--orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        box-shadow: 0 10px 30px rgba(255, 152, 0, 0.3);
+      }
+
+      .about-content {
+        flex: 1;
+      }
+      .section-label {
+        color: var(--orange);
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-family: "Poppins", sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--dark);
+        line-height: 1.25;
+        margin-bottom: 16px;
+      }
+      .section-title span {
+        color: var(--blue);
+      }
+      .about-content p {
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+      .check-list {
+        list-style: none;
+        margin-bottom: 28px;
+      }
+      .check-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: var(--dark);
+      }
+      .check-list li::before {
+        content: "✓";
+        background: var(--blue);
+        color: white;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      /* ========= STATS ========= */
+      .stats {
+        background: var(--orange);
+        padding: 50px 60px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        text-align: center;
+      }
+      .stat-item {
+        color: white;
+      }
+      .stat-item .num {
+        font-family: "Poppins", sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        display: block;
+      }
+      .stat-item .label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+
+      /* ========= CLASSES ========= */
+      .classes {
+        padding: 70px 60px;
+        text-align: center;
+        background: var(--white);
+      }
+      .classes .section-title {
+        margin-bottom: 10px;
+      }
+      .classes > p {
+        color: #888;
+        margin-bottom: 40px;
+      }
+      .classes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .class-card {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .class-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      }
+      .class-img {
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+      }
+      .class-card:nth-child(1) .class-img {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      }
+      .class-card:nth-child(2) .class-img {
+        background: linear-gradient(135deg, #fff9c4, #ffe082);
+      }
+      .class-card:nth-child(3) .class-img {
+        background: linear-gradient(135deg, #fce4ec, #f48fb1);
+      }
+      .class-info {
+        padding: 20px;
+        background: var(--blue);
+        color: white;
+        text-align: left;
+      }
+      .class-card:nth-child(2) .class-info {
+        background: var(--orange);
+      }
+      .class-card:nth-child(3) .class-info {
+        background: #ec407a;
+      }
+      .class-info h3 {
+        font-weight: 800;
+        margin-bottom: 6px;
+        font-size: 0.95rem;
+      }
+      .class-info p {
+        font-size: 0.82rem;
+        opacity: 0.9;
+        line-height: 1.5;
+      }
+
+      /* ========= NEW APPROACH ========= */
+      .approach {
+        background: linear-gradient(135deg, #e3f2fd 0%, #fff8e1 100%);
+        padding: 70px 60px;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+      }
+      .approach-content {
+        flex: 1;
+      }
+      .approach-image {
+        flex-shrink: 0;
+        width: 300px;
+        height: 280px;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #ffe082, #ffcc02);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 7rem;
+        box-shadow: 0 20px 50px rgba(255, 193, 7, 0.25);
+      }
+
+      /* ========= TESTIMONIALS ========= */
+      .testimonials {
+        padding: 70px 60px;
+        background: var(--white);
+        text-align: center;
+      }
+      .testimonials .section-title {
+        margin-bottom: 10px;
+      }
+      .testimonials > p {
+        color: #888;
+        margin-bottom: 40px;
+      }
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .testi-card {
+        background: var(--light-blue);
+        border-radius: 20px;
+        padding: 30px;
+        text-align: left;
+        border-left: 4px solid var(--blue);
+        transition: transform 0.3s;
+      }
+      .testi-card:hover {
+        transform: translateY(-4px);
+      }
+      .testi-card:nth-child(2) {
+        background: var(--light-orange);
+        border-color: var(--orange);
+      }
+      .stars {
+        color: var(--orange);
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+      }
+      .testi-card p {
+        color: #555;
+        line-height: 1.7;
+        margin-bottom: 18px;
+        font-style: italic;
+      }
+      .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .author-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        color: white;
+        font-weight: 800;
+      }
+      .testi-card:nth-child(2) .author-avatar {
+        background: var(--orange);
+      }
+      .author-info h4 {
+        font-weight: 800;
+        color: var(--dark);
+        font-size: 0.9rem;
+      }
+      .author-info span {
+        color: #888;
+        font-size: 0.8rem;
+      }
+
+      /* ========= TEACHERS ========= */
+      .teachers {
+        background: #0d1b3e;
+        padding: 70px 60px;
+        text-align: center;
+        color: white;
+      }
+      .teachers .section-label {
+        color: var(--yellow);
+      }
+      .teachers .section-title {
+        color: white;
+        margin-bottom: 10px;
+      }
+      .teachers > p {
+        color: #aab;
+        margin-bottom: 40px;
+      }
+      .teachers-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+      .teacher-card {
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .teacher-card:hover {
+        transform: translateY(-6px);
+      }
+      .teacher-img {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4.5rem;
+      }
+      .teacher-card:nth-child(1) .teacher-img {
+        background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+      }
+      .teacher-card:nth-child(2) .teacher-img {
+        background: linear-gradient(135deg, #bbdefb, #90caf9);
+      }
+      .teacher-card:nth-child(3) .teacher-img {
+        background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+      }
+      .teacher-card:nth-child(4) .teacher-img {
+        background: linear-gradient(135deg, #f8bbd0, #f48fb1);
+      }
+      .teacher-info {
+        padding: 16px;
+        background: var(--orange);
+      }
+      .teacher-card:nth-child(even) .teacher-info {
+        background: var(--blue);
+      }
+      .teacher-info h3 {
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+      .teacher-info span {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 0.78rem;
+      }
+
+      /* ========= FAQ ========= */
+      .faq-section {
+        padding: 70px 60px;
+        background: #f8fbff;
+        display: flex;
+        align-items: flex-start;
+        gap: 60px;
+      }
+      .faq-image {
+        flex-shrink: 0;
+        width: 260px;
+        height: 260px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        box-shadow: 0 16px 40px rgba(76, 175, 80, 0.2);
+        margin-top: 20px;
+      }
+      .faq-content {
+        flex: 1;
+      }
+      .faq-content .section-title {
+        margin-bottom: 24px;
+      }
+      .faq-item {
+        background: white;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+      .faq-q {
+        padding: 16px 20px;
+        font-weight: 700;
+        color: var(--dark);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .faq-q span {
+        color: var(--blue);
+        font-size: 1.2rem;
+      }
+      .faq-a {
+        padding: 0 20px 16px;
+        color: #666;
+        font-size: 0.88rem;
+        line-height: 1.6;
+      }
+
+      /* ========= SIGNUP / CTA ========= */
+      .cta-section {
+        background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+        padding: 70px 60px;
+        display: flex;
+        align-items: center;
+        gap: 60px;
+      }
+      .cta-left {
+        flex: 1;
+      }
+      .cta-left .section-label {
+        color: var(--orange);
+      }
+      .cta-left h2 {
+        font-family: "Poppins", sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--dark);
+        margin-bottom: 12px;
+      }
+      .cta-left p {
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+      .countdown {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .count-box {
+        background: var(--dark);
+        color: white;
+        border-radius: 12px;
+        padding: 14px 20px;
+        text-align: center;
+        min-width: 64px;
+      }
+      .count-box .n {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 800;
+        display: block;
+      }
+      .count-box .l {
+        font-size: 0.7rem;
+        opacity: 0.7;
+      }
+
+      .signup-form {
+        background: var(--dark);
+        border-radius: 24px;
+        padding: 36px;
+        flex-shrink: 0;
+        width: 340px;
+        color: white;
+      }
+      .signup-form h3 {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      .form-field {
+        margin-bottom: 14px;
+      }
+      .form-field input {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-family: "Nunito", sans-serif;
+        font-size: 0.9rem;
+      }
+      .form-field input::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .form-field input:focus {
+        outline: none;
+        border-color: var(--blue);
+      }
+      .signup-form .btn-primary {
+        width: 100%;
+        padding: 13px;
+        font-size: 0.95rem;
+        margin-top: 4px;
+      }
+
+      /* ========= GALLERY ========= */
+      .gallery {
+        padding: 70px 60px;
+        background: var(--white);
+        text-align: center;
+      }
+      .gallery .section-title {
+        margin-bottom: 10px;
+      }
+      .gallery > p {
+        color: #888;
+        margin-bottom: 36px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .gallery-item {
+        border-radius: 16px;
+        overflow: hidden;
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        transition: transform 0.3s;
+        cursor: pointer;
+      }
+      .gallery-item:hover {
+        transform: scale(1.04);
+      }
+      .gallery-item:nth-child(1) {
+        background: linear-gradient(135deg, #e3f2fd, #90caf9);
+      }
+      .gallery-item:nth-child(2) {
+        background: linear-gradient(135deg, #c8e6c9, #66bb6a);
+      }
+      .gallery-item:nth-child(3) {
+        background: linear-gradient(135deg, #ffe0b2, #ffa726);
+      }
+      .gallery-item:nth-child(4) {
+        background: linear-gradient(135deg, #fce4ec, #f06292);
+      }
+      .gallery-item:nth-child(5) {
+        background: linear-gradient(135deg, #ede7f6, #ab47bc);
+      }
+      .gallery-item:nth-child(6) {
+        background: linear-gradient(135deg, #e0f2f1, #26a69a);
+      }
+      .gallery-item:nth-child(7) {
+        background: linear-gradient(135deg, #fff9c4, #ffd54f);
+      }
+      .gallery-item:nth-child(8) {
+        background: linear-gradient(135deg, #e8eaf6, #5c6bc0);
+      }
+
+      /* ========= BLOG ========= */
+      .blog {
+        padding: 70px 60px;
+        background: #f8fbff;
+      }
+      .blog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+      .blog-header .section-title {
+        margin: 0;
+      }
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .blog-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+        transition: transform 0.3s;
+      }
+      .blog-card:hover {
+        transform: translateY(-6px);
+      }
+      .blog-img {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+      }
+      .blog-card:nth-child(1) .blog-img {
+        background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      }
+      .blog-card:nth-child(2) .blog-img {
+        background: linear-gradient(135deg, #fff9c4, #ffe082);
+      }
+      .blog-card:nth-child(3) .blog-img {
+        background: linear-gradient(135deg, #f3e5f5, #ce93d8);
+      }
+      .blog-info {
+        padding: 20px;
+      }
+      .blog-tag {
+        display: inline-block;
+        background: var(--light-blue);
+        color: var(--blue);
+        padding: 3px 10px;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .blog-info h3 {
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: var(--dark);
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      .blog-info p {
+        font-size: 0.82rem;
+        color: #777;
+        line-height: 1.6;
+        margin-bottom: 14px;
+      }
+      .read-more {
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .read-more:hover {
+        color: var(--blue-dark);
+      }
+
+      /* ========= FOOTER ========= */
+      footer {
+        background: #0d1b3e;
+        color: white;
+        padding: 60px 60px 30px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+      .footer-brand .logo {
+        font-size: 1.4rem;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .footer-brand p {
+        color: #99a;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+      .footer-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .footer-contact span {
+        color: #aab;
+        font-size: 0.82rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-col h4 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        margin-bottom: 16px;
+        font-size: 1rem;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .footer-col ul li a {
+        color: #99a;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: color 0.2s;
+      }
+      .footer-col ul li a:hover {
+        color: var(--orange);
+      }
+      .subscribe h4 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .subscribe p {
+        color: #99a;
+        font-size: 0.82rem;
+        margin-bottom: 14px;
+        line-height: 1.6;
+      }
+      .subscribe-box {
+        display: flex;
+        gap: 0;
+      }
+      .subscribe-box input {
+        flex: 1;
+        padding: 10px 16px;
+        border-radius: 8px 0 0 8px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.07);
+        color: white;
+        font-family: "Nunito", sans-serif;
+        font-size: 0.85rem;
+      }
+      .subscribe-box input::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .subscribe-box button {
+        padding: 10px 16px;
+        border-radius: 0 8px 8px 0;
+        border: none;
+        background: var(--orange);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-family: "Nunito", sans-serif;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footer-bottom p {
+        color: #778;
+        font-size: 0.82rem;
+      }
+      .social-links {
+        display: flex;
+        gap: 12px;
+      }
+      .social-links a {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .social-links a:hover {
+        background: var(--orange);
+      }
+
+      /* ========= DECORATIVE SHAPES ========= */
+      .shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.12;
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      .float-anim {
+        animation: float 4s ease-in-out infinite;
+      }
+      .float-anim-slow {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      /* Responsive basics */
+      @media (max-width: 900px) {
+        nav {
+          padding: 14px 24px;
+        }
+        .hero,
+        .about,
+        .approach,
+        .cta-section,
+        .faq-section {
+          padding: 48px 24px;
+          flex-direction: column;
+        }
+        .features-bar,
+        .classes-grid,
+        .stats,
+        .teachers-grid,
+        .gallery-grid,
+        .blog-grid,
+        .testi-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+          padding: 24px;
+        }
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero-image .img-circle {
+          width: 240px;
+          height: 240px;
+        }
+        .signup-form {
+          width: 100%;
+        }
+        nav ul {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="logo">SPT<span> Funzone</span></div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Pages</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <div class="nav-btns">
+        <button class="btn btn-outline">Log In</button>
+        <button class="btn btn-primary">Sign Up</button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-badge">🌟 Best Online Platform</span>
+        <h1>
+          Develop Your Skills<br />with <span>Online Courses</span><br />From A
+          Pro
+        </h1>
+        <p>
+          Discover fun and engaging learning experiences for children of all
+          ages. Build skills, explore creativity, and grow with expert-guided
+          courses.
+        </p>
+        <div class="hero-btns">
+          <button class="btn btn-blue">Get Started</button>
+          <button class="btn btn-outline">Explore Now</button>
+        </div>
+      </div>
+      <div class="hero-image float-anim">
+        <div class="img-circle">🧒</div>
+        <div class="float-badge top">
+          <span class="badge-icon">🎨</span>
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 800; color: #1a1a2e">
+              Creative Arts
+            </div>
+            <div style="font-size: 0.7rem; color: #888">New Course</div>
+          </div>
+        </div>
+        <div class="float-badge bottom">
+          <span class="badge-icon">🏆</span>
+          <div>
+            <div style="font-size: 0.75rem; font-weight: 800; color: #1a1a2e">
+              Top Rated
+            </div>
+            <div style="font-size: 0.7rem; color: #888">4.9/5 Stars</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BAR -->
+    <section class="features-bar">
+      <div class="feature-card">
+        <div class="icon-box">📚</div>
+        <h3>Active Learners</h3>
+        <p>
+          Join thousands of active learners who are already building their
+          future skills with our engaging courses and hands-on projects.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">🏅</div>
+        <h3>Quality Courses</h3>
+        <p>
+          All courses are designed and reviewed by certified educators to ensure
+          the highest quality of learning for every child.
+        </p>
+      </div>
+      <div class="feature-card">
+        <div class="icon-box">⭐</div>
+        <h3>Step-by-Step Learning</h3>
+        <p>
+          Structured curriculum that guides students step by step from beginner
+          to advanced, making learning easy and enjoyable.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+      <div class="about-image">
+        <div class="about-img-box float-anim-slow">👩‍🏫</div>
+        <div class="about-img-small">🌍</div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">— About Our Work</div>
+        <h2 class="section-title">
+          Learn About Our Work<br />And <span>Cultural Activities</span>
+        </h2>
+        <p>
+          We believe every child deserves access to high-quality education. Our
+          platform combines proven teaching methods with fun, interactive
+          content that makes learning something children actually look forward
+          to.
+        </p>
+        <ul class="check-list">
+          <li>Expert teachers with years of experience</li>
+          <li>Interactive lessons and quizzes</li>
+          <li>Safe and child-friendly environment</li>
+          <li>Progress tracking for parents</li>
+        </ul>
+        <button class="btn btn-blue">Learn More</button>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat-item">
+        <span class="num">2500+</span>
+        <span class="label">Happy Students</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">5000+</span>
+        <span class="label">Total Courses</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">2500+</span>
+        <span class="label">Video Classes</span>
+      </div>
+      <div class="stat-item">
+        <span class="num">2500+</span>
+        <span class="label">More Happy Days</span>
+      </div>
+    </section>
+
+    <!-- POPULAR CLASSES -->
+    <section class="classes">
+      <div class="section-label">— Our Subjects</div>
+      <h2 class="section-title">Our <span>Popular Classes</span></h2>
+      <p>
+        Explore our most loved classes, designed to spark curiosity and build
+        real-world skills
+      </p>
+      <div class="classes-grid">
+        <div class="class-card">
+          <div class="class-img">🎨</div>
+          <div class="class-info">
+            <h3>PAINTING CLASS FOR YOUNG CHILDREN</h3>
+            <p>
+              Explore colors, shapes, and creativity through fun guided painting
+              sessions for young artists.
+            </p>
+          </div>
+        </div>
+        <div class="class-card">
+          <div class="class-img">📝</div>
+          <div class="class-info">
+            <h3>PREPARE CLASSES FOR FOCUS ON CHILDREN</h3>
+            <p>
+              Build concentration, reading, and writing skills through carefully
+              structured daily exercises.
+            </p>
+          </div>
+        </div>
+        <div class="class-card">
+          <div class="class-img">🤸</div>
+          <div class="class-info">
+            <h3>PLAYING CLASSES FOR YOUNG CHILDREN</h3>
+            <p>
+              Physical activity and play-based learning that promotes health,
+              teamwork and social skills.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW APPROACH -->
+    <section class="approach">
+      <div class="approach-content">
+        <div class="section-label">— Learn More</div>
+        <h2 class="section-title">
+          New Approach <span>To Fun</span><br />Learning
+        </h2>
+        <p>
+          Our unique methodology combines play-based learning with structured
+          curriculum development. Children learn best when they're having fun,
+          and we've built our entire platform around that principle.
+        </p>
+        <p style="margin-top: 10px">
+          From interactive storytelling to hands-on projects, every lesson is
+          designed to keep young minds engaged and excited about learning.
+        </p>
+        <button class="btn btn-blue" style="margin-top: 24px">
+          Discover More
+        </button>
+      </div>
+      <div class="approach-image float-anim">🎭</div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="section-label">— Testimonials</div>
+      <h2 class="section-title">What <span>Parents Say</span></h2>
+      <p>Hear from the families whose children have thrived with our courses</p>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "My daughter absolutely loves the painting classes. She's gone from
+            being nervous about art to creating beautiful pieces every week. The
+            teachers are incredibly patient and encouraging."
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">A</div>
+            <div class="author-info">
+              <h4>Angie Gardner</h4>
+              <span>Mother of a 7-year-old</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            "The structured approach to learning has made a huge difference for
+            my son. He's more focused, engaged, and actually asks to do his
+            lessons every day. Incredible transformation!"
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">J</div>
+            <div class="author-info">
+              <h4>James Quinn</h4>
+              <span>Father of a 9-year-old</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHERS -->
+    <section class="teachers">
+      <div class="section-label">— Our Team</div>
+      <h2 class="section-title">
+        Meet Our <span style="color: var(--yellow)">Expert Teachers</span>
+      </h2>
+      <p>
+        Passionate educators dedicated to bringing out the best in every child
+      </p>
+      <div class="teachers-grid">
+        <div class="teacher-card">
+          <div class="teacher-img">👩‍🎨</div>
+          <div class="teacher-info">
+            <h3>Emma Rodriguez</h3>
+            <span>Art & Creativity</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img">👨‍🏫</div>
+          <div class="teacher-info">
+            <h3>David Chen</h3>
+            <span>Science & Math</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img">👩‍💻</div>
+          <div class="teacher-info">
+            <h3>Sarah Johnson</h3>
+            <span>Technology & Coding</span>
+          </div>
+        </div>
+        <div class="teacher-card">
+          <div class="teacher-img">👨‍🎤</div>
+          <div class="teacher-info">
+            <h3>Michael Brown</h3>
+            <span>Music & Drama</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <div class="faq-image float-anim-slow">🏫</div>
+      <div class="faq-content">
+        <div class="section-label">— Support</div>
+        <h2 class="section-title">
+          Frequently Asked <span>Some Questions?</span>
+        </h2>
+        <div class="faq-item">
+          <div class="faq-q">
+            Why do students prefer online education? <span>+</span>
+          </div>
+          <div class="faq-a">
+            Online education offers flexibility, personalized pace, and access
+            to a wide range of subjects not available locally. Children can
+            learn in a comfortable environment while parents monitor progress in
+            real time.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            How can I enroll my child in a course? <span>+</span>
+          </div>
+          <div class="faq-a">
+            Simply sign up for a free account, browse our course catalog, and
+            enroll in any class that interests your child. Most courses have a
+            free trial period available.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            How does the school allow students to study? <span>+</span>
+          </div>
+          <div class="faq-a">
+            We use a blend of video lessons, interactive exercises, live
+            sessions with teachers, and project-based assessments to create a
+            comprehensive learning experience.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / SIGNUP -->
+    <section class="cta-section">
+      <div class="cta-left">
+        <div class="section-label">— Limited Offer</div>
+        <h2>Register Now Get Premium<br />Online Admission</h2>
+        <p>
+          Don't miss this special opportunity to give your child access to all
+          premium courses. Enroll before the offer expires and save up to 40% on
+          annual plans.
+        </p>
+        <div class="countdown">
+          <div class="count-box">
+            <span class="n" id="hours">00</span>
+            <span class="l">Hours</span>
+          </div>
+          <div class="count-box">
+            <span class="n" id="minutes">00</span>
+            <span class="l">Minutes</span>
+          </div>
+          <div class="count-box">
+            <span class="n" id="seconds">00</span>
+            <span class="l">Seconds</span>
+          </div>
+          <div class="count-box">
+            <span class="n">00</span>
+            <span class="l">Days</span>
+          </div>
+        </div>
+        <button class="btn btn-blue">Register Now →</button>
+      </div>
+      <div class="signup-form">
+        <h3>Sign Up For Free<br />Resources</h3>
+        <div class="form-field">
+          <input type="text" placeholder="Your Full Name" />
+        </div>
+        <div class="form-field">
+          <input type="email" placeholder="Email Address" />
+        </div>
+        <div class="form-field">
+          <input type="tel" placeholder="Phone Number" />
+        </div>
+        <div class="form-field">
+          <input type="text" placeholder="Your City" />
+        </div>
+        <button class="btn btn-primary">Submit Now</button>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery">
+      <div class="section-label">— Our Gallery</div>
+      <h2 class="section-title">Photo <span>Gallery</span></h2>
+      <p>
+        A glimpse into the fun and creativity happening every day in our
+        classrooms
+      </p>
+      <div class="gallery-grid">
+        <div class="gallery-item">🎨</div>
+        <div class="gallery-item">📚</div>
+        <div class="gallery-item">🎵</div>
+        <div class="gallery-item">🤸</div>
+        <div class="gallery-item">🔬</div>
+        <div class="gallery-item">🌱</div>
+        <div class="gallery-item">🖌️</div>
+        <div class="gallery-item">🎭</div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="blog">
+      <div class="blog-header">
+        <div>
+          <div class="section-label">— Latest Articles</div>
+          <h2 class="section-title">Post <span>Popular Post.</span></h2>
+        </div>
+        <button class="btn btn-primary">View All →</button>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-img">📖</div>
+          <div class="blog-info">
+            <span class="blog-tag">Education</span>
+            <h3>How Early Childhood Education Shapes Future Success</h3>
+            <p>
+              Research shows that the first five years of learning lay the
+              foundation for lifelong academic achievement and social skills.
+            </p>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">🧩</div>
+          <div class="blog-info">
+            <span class="blog-tag">Learning</span>
+            <h3>Creative Play: Why It Matters More Than You Think</h3>
+            <p>
+              Unstructured creative play develops problem-solving abilities,
+              emotional intelligence, and builds imagination in young children.
+            </p>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img">🌟</div>
+          <div class="blog-info">
+            <span class="blog-tag">Tips</span>
+            <h3>Top 10 Ways to Support Your Child's Online Learning</h3>
+            <p>
+              Practical strategies for parents to create the perfect home
+              learning environment and boost their child's engagement.
+            </p>
+            <a href="#" class="read-more">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo">Edu<span>cate</span></span>
+          <p>
+            Empowering young minds through quality education and creative
+            learning experiences since 2015.
+          </p>
+          <div class="footer-contact">
+            <span>📍 1505 Huggins Street</span>
+            <span>📞 (88) 675 724 558</span>
+            <span>✉️ info@gmail.com</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Courses</a></li>
+            <li><a href="#">Teachers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Online Classes</a></li>
+            <li><a href="#">Private Tutoring</a></li>
+            <li><a href="#">Workshops</a></li>
+            <li><a href="#">Certification</a></li>
+            <li><a href="#">Parent Portal</a></li>
+          </ul>
+        </div>
+        <div class="subscribe footer-col">
+          <h4>Subscribe</h4>
+          <p>
+            Get the latest news, course updates, and learning tips delivered
+            right to your inbox.
+          </p>
+          <div class="subscribe-box">
+            <input type="email" placeholder="Enter your email" />
+            <button>Go →</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          © 2024 STP<span> Funzone</span>. All Rights Reserved. Designed with ❤️
+          for children.
+        </p>
+        <div class="social-links">
+          <a href="#">📘</a>
+          <a href="#">🐦</a>
+          <a href="#">📸</a>
+          <a href="#">▶️</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Countdown timer
+      function updateCountdown() {
+        const now = new Date();
+        const target = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate() + 3,
+          0,
+          0,
+          0,
+        );
+        const diff = target - now;
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById("hours").textContent = String(h).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("minutes").textContent = String(m).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("seconds").textContent = String(s).padStart(
+          2,
+          "0",
+        );
+      }
+      setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      // FAQ toggle
+      document.querySelectorAll(".faq-q").forEach((q) => {
+        q.addEventListener("click", () => {
+          const answer = q.nextElementSibling;
+          const isOpen = answer.style.display === "block";
+          document
+            .querySelectorAll(".faq-a")
+            .forEach((a) => (a.style.display = "none"));
+          document
+            .querySelectorAll(".faq-q span")
+            .forEach((s) => (s.textContent = "+"));
+          if (!isOpen) {
+            answer.style.display = "block";
+            q.querySelector("span").textContent = "−";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
